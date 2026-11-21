@@ -2,14 +2,14 @@
 
 # Home Assistant: il codice delle mie guide
 
-[![Guide](https://img.shields.io/badge/guide-33-41BDF5?logo=homeassistant&logoColor=white)](https://www.lucianoblancato.it/home-assistant/index.html)
+[![Guide](https://img.shields.io/badge/guide-34-41BDF5?logo=homeassistant&logoColor=white)](https://www.lucianoblancato.it/home-assistant/index.html)
 [![Licenza MIT](https://img.shields.io/badge/licenza-MIT-green)](LICENSE)
 
 YAML, script Python e PowerShell pronti da copiare, presi dalle guide su Home Assistant che pubblico su **[lucianoblancato.it/home-assistant](https://www.lucianoblancato.it/home-assistant/index.html)**. Sono le automazioni, i template e le schede del mio impianto: Home Assistant in Docker su un mini PC Windows, notifiche e comandi su WhatsApp, telecamere Arlo e Blink, Smart Life, Google TV, Alexa e altro.
 
 Qui trovi solo il codice. Spiegazioni, schermate, errori incontrati e domande frequenti sono nelle guide sul sito: ogni cartella ha il link alla sua.
 
-**33 guide, 29 con codice, 130 file.**
+**34 guide, 30 con codice, 134 file.**
 
 ## Come usarlo
 
@@ -89,6 +89,7 @@ Qui trovi solo il codice. Spiegazioni, schermate, errori incontrati e domande fr
 | Google TV in Home Assistant: Android TV Remote, Google Cast e ADB insieme | [📁 `tv-alexa/google-tv-remote-cast-adb`](tv-alexa/google-tv-remote-cast-adb) | [Guida](https://www.lucianoblancato.it/home-assistant/google-tv-android-tv-remote-cast-adb-home-assistant.html) |
 | Comandare la Google TV da WhatsApp con Home Assistant | [📁 `tv-alexa/google-tv-whatsapp`](tv-alexa/google-tv-whatsapp) | [Guida](https://www.lucianoblancato.it/home-assistant/home-assistant-google-tv-whatsapp.html) |
 | I dispositivi Alexa in Home Assistant: cosa offre l'integrazione Alexa Devices e come costruire una scheda con un pulsante di prova | [📁 `tv-alexa/alexa-devices`](tv-alexa/alexa-devices) | [Guida](https://www.lucianoblancato.it/home-assistant/alexa-devices-home-assistant.html) |
+| Il volume delle Alexa da WhatsApp con Home Assistant | [📁 `tv-alexa/alexa-volume-whatsapp`](tv-alexa/alexa-volume-whatsapp) | [Guida](https://www.lucianoblancato.it/home-assistant/home-assistant-volume-alexa-whatsapp.html) |
 
 ### 🏠 Stampante e meteo
 

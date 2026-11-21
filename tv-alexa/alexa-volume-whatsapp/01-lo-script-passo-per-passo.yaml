@@ -1,0 +1,151 @@
+# Il volume delle Alexa da WhatsApp con Home Assistant
+# Sezione / Section: Lo script passo per passo
+# Guida completa (in italiano) / Full guide (in Italian):
+# https://www.lucianoblancato.it/home-assistant/home-assistant-volume-alexa-whatsapp.html
+
+script:
+  alexa_volume:
+    alias: Volume Alexa da WhatsApp
+    description: Legge un comando «alexa ...» e regola il volume dei dispositivi Alexa
+    # queued: due messaggi di fila vengono eseguiti uno dopo l'altro, nessuno va perso
+    mode: queued
+    fields:
+      testo:
+        description: Il messaggio ricevuto, per esempio «alexa cucina 30»
+        example: alexa cucina 30
+      chat:
+        description: La chat WhatsApp a cui rispondere
+    sequence:
+      # 1. I dispositivi: entità, nome da usare nella risposta, parole che li indicano.
+      #    Negli alias niente numeri: il primo numero del messaggio è sempre il volume.
+      - variables:
+          dispositivi:
+            - entity: media_player.alexa_cucina
+              nome: Cucina
+              alias: [cucina]
+              gruppo: false
+            - entity: media_player.alexa_salotto
+              nome: Salotto
+              alias: [salotto, sala]
+              gruppo: false
+            - entity: media_player.alexa_camera
+              nome: Camera
+              alias: [camera, letto]
+              gruppo: false
+            # il gruppo si comanda solo se viene nominato
+            - entity: media_player.everywhere
+              nome: Everywhere (gruppo)
+              alias: [everywhere]
+              gruppo: true
+
+      # 2. Il testo: minuscole, niente accenti né punteggiatura, via la parola «alexa» iniziale.
+      #    Poi l'azione e il numero (il primo che compare, -1 se non ce n'è nessuno).
+      - variables:
+          pulito: >-
+            {{ testo | string | lower
+               | replace('à', 'a') | replace('è', 'e') | replace('é', 'e')
+               | replace('ì', 'i') | replace('ò', 'o') | replace('ù', 'u')
+               | regex_replace('[^a-z0-9 ]', ' ') | regex_replace(' +', ' ') | trim
+               | regex_replace('^alexa( |$)', '') }}
+          parole: "{{ (pulito | string).split(' ') if (pulito | string) != '' else [] }}"
+          numeri: "{{ (pulito | string) | regex_findall('[0-9]+') }}"
+          numero: "{{ numeri[0] | int if numeri | count > 0 else -1 }}"
+          azione: >-
+            {%- if 'aiuto' in parole -%}aiuto
+            {%- elif 'muto' in parole -%}muto
+            {%- elif 'audio' in parole -%}audio
+            {%- elif 'su' in parole -%}su
+            {%- elif 'giu' in parole -%}giu
+            {%- elif numero >= 0 -%}imposta
+            {%- else -%}stato
+            {%- endif -%}
+          # su e giu: 10 punti, oppure il numero scritto dopo («alexa su 20»)
+          passo: "{{ numero if azione in ['su', 'giu'] and numero > 0 else 10 }}"
+
+      # 3. Quali dispositivi: quelli nominati; se non ne è nominato nessuno, tutti tranne il gruppo.
+      #    Quelli non raggiungibili restano in «scelti» (per segnalarli) ma non vengono comandati.
+      - variables:
+          scelti: >-
+            {%- set ns = namespace(e=[]) -%}
+            {%- for d in dispositivi -%}
+              {%- if d.alias | select('in', parole) | list | count > 0 -%}
+                {%- set ns.e = ns.e + [d.entity] -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {{ ns.e if ns.e | count > 0 else dispositivi | rejectattr('gruppo') | map(attribute='entity') | list }}
+          raggiungibili: "{{ scelti | reject('is_state', ['unavailable', 'unknown']) | list }}"
+
+      # 4. alexa aiuto: risponde con i comandi e finisce qui.
+      - if: "{{ azione == 'aiuto' }}"
+        then:
+          - action: script.whatsapp_rispondi
+            data:
+              chat: "{{ chat }}"
+              testo: |-
+                *🔊 COMANDI ALEXA*
+                ━━━━━━━━━━━━━━
+                alexa · il volume di ogni Alexa
+                alexa 30 · tutte al 30%
+                alexa su · alexa giu · 10 punti in più o in meno
+                alexa su 20 · 20 punti in più
+                alexa muto · alexa audio
+                alexa cucina 30 · solo la cucina
+                alexa cucina salotto 30 · due dispositivi
+                alexa everywhere 30 · il gruppo
+          - stop: Aiuto inviato
+
+      # 5. Il comando, solo sui dispositivi raggiungibili. Lo stato non comanda niente.
+      - if: "{{ azione != 'stato' and raggiungibili | count > 0 }}"
+        then:
+          - choose:
+              # muto e audio: l'integrazione mette il volume a 0 e poi rimette quello di prima
+              - conditions: "{{ azione in ['muto', 'audio'] }}"
+                sequence:
+                  - action: media_player.volume_mute
+                    continue_on_error: true
+                    target:
+                      entity_id: "{{ raggiungibili }}"
+                    data:
+                      is_volume_muted: "{{ azione == 'muto' }}"
+            # imposta, su, giu: un volume per dispositivo, da 0 a 1 (0.3 = 30%)
+            default:
+              - repeat:
+                  for_each: "{{ raggiungibili }}"
+                  sequence:
+                    - action: media_player.volume_set
+                      continue_on_error: true
+                      target:
+                        entity_id: "{{ repeat.item }}"
+                      data:
+                        volume_level: >-
+                          {%- set v = state_attr(repeat.item, 'volume_level') | float(0) -%}
+                          {%- if azione == 'imposta' -%}{%- set n = numero / 100 -%}
+                          {%- elif azione == 'su' -%}{%- set n = v + passo / 100 -%}
+                          {%- else -%}{%- set n = v - passo / 100 -%}
+                          {%- endif -%}
+                          {{ ([[n, 0] | max, 1] | min) | round(2) }}
+          # il volume nuovo arriva da Amazon dopo qualche secondo: senza attesa leggeremmo quello vecchio
+          - delay: "00:00:04"
+
+      # 6. La risposta: una riga per dispositivo, con il volume letto adesso.
+      - variables:
+          righe: >-
+            {%- set ns = namespace(r=[]) -%}
+            {%- for d in dispositivi if d.entity in scelti -%}
+              {%- if d.entity in raggiungibili -%}
+                {%- set v = ((state_attr(d.entity, 'volume_level') | float(0)) * 100) | round(0) | int -%}
+                {%- set ns.r = ns.r + [('🔇 ' if v == 0 else '🔊 ') ~ d.nome ~ ': ' ~ v ~ '%'] -%}
+              {%- else -%}
+                {%- set ns.r = ns.r + ['⚠️ ' ~ d.nome ~ ': non raggiungibile, saltata'] -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {{ ns.r | join('\n') }}
+      - action: script.whatsapp_rispondi
+        data:
+          chat: "{{ chat }}"
+          testo: |-
+            *🔊 VOLUME ALEXA*
+            ━━━━━━━━━━━━━━
+            {{ righe }}
+
+            _Scrivi alexa aiuto per vedere i comandi_

@@ -1,0 +1,9 @@
+# Il volume delle Alexa da WhatsApp con Home Assistant
+# Sezione / Section: Come provarlo senza telefono
+# Guida completa (in italiano) / Full guide (in Italian):
+# https://www.lucianoblancato.it/home-assistant/home-assistant-volume-alexa-whatsapp.html
+
+action: script.alexa_volume
+data:
+  testo: alexa cucina 30
+  chat: <LA_TUA_CHAT>

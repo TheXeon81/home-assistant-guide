@@ -1,0 +1,36 @@
+# Il volume delle Alexa da WhatsApp con Home Assistant
+# Sezione / Section: Il collegamento con il webhook di WhatsApp
+# Guida completa (in italiano) / Full guide (in Italian):
+# https://www.lucianoblancato.it/home-assistant/home-assistant-volume-alexa-whatsapp.html
+
+automation:
+  - alias: WhatsApp - comandi Alexa
+    # parallel: un messaggio non aspetta la fine del precedente
+    mode: parallel
+    triggers:
+      - trigger: webhook
+        webhook_id: "<WEBHOOK_ID>"
+        allowed_methods: [POST]
+        local_only: true
+    variables:
+      # i nomi dei campi dipendono dal gateway: controllali nella traccia di un messaggio vero
+      testo: "{{ trigger.json.get('<CAMPO_TESTO>', '') }}"
+      chat: "{{ trigger.json.get('<CAMPO_CHAT>', '') }}"
+      mittente: "{{ trigger.json.get('<CAMPO_MITTENTE>', '') }}"
+      autorizzati: ["<MITTENTE_1>", "<MITTENTE_2>"]
+    conditions:
+      # solo i mittenti autorizzati (| string: un numero di telefono diventerebbe un numero vero)
+      - condition: template
+        value_template: "{{ (mittente | string) in autorizzati }}"
+      # solo i messaggi che iniziano con «alexa» (anche «Alexa,» o «ALEXA»)
+      - condition: template
+        value_template: "{{ testo | string | lower | trim | regex_match('alexa([^a-z]|$)') }}"
+    actions:
+      # script.turn_on: lo script parte per conto suo e il webhook risponde subito al gateway
+      - action: script.turn_on
+        target:
+          entity_id: script.alexa_volume
+        data:
+          variables:
+            testo: "{{ testo | string }}"
+            chat: "{{ chat | string }}"

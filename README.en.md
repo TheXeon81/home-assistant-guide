@@ -2,14 +2,14 @@
 
 # Home Assistant: the code from my guides
 
-[![Guides](https://img.shields.io/badge/guides-33-41BDF5?logo=homeassistant&logoColor=white)](https://www.lucianoblancato.it/home-assistant/index.html)
+[![Guides](https://img.shields.io/badge/guides-34-41BDF5?logo=homeassistant&logoColor=white)](https://www.lucianoblancato.it/home-assistant/index.html)
 [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Ready-to-copy YAML, Python and PowerShell taken from the Home Assistant guides I publish (in Italian) on **[lucianoblancato.it/home-assistant](https://www.lucianoblancato.it/home-assistant/index.html)**. These are the automations, templates and dashboard cards of my own setup: Home Assistant in Docker on a Windows mini PC, notifications and commands over WhatsApp, Arlo and Blink cameras, Smart Life, Google TV, Alexa and more.
 
 This repository holds the code only. Explanations, screenshots, mistakes along the way and FAQs are in the guides on the site: every folder links to its guide. The guides are in Italian; your browser's translator works well on them.
 
-**33 guides, 29 with code, 130 files.**
+**34 guides, 30 with code, 134 files.**
 
 ## How to use it
 
@@ -91,6 +91,7 @@ Entity names, comments and WhatsApp commands are in Italian, as in my setup.
 | Google TV in Home Assistant: Android TV Remote, Google Cast and ADB together | [📁 `tv-alexa/google-tv-remote-cast-adb`](tv-alexa/google-tv-remote-cast-adb) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/google-tv-android-tv-remote-cast-adb-home-assistant.html) |
 | Controlling the Google TV from WhatsApp with Home Assistant | [📁 `tv-alexa/google-tv-whatsapp`](tv-alexa/google-tv-whatsapp) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-google-tv-whatsapp.html) |
 | Alexa devices in Home Assistant: the Alexa Devices integration and a card with a test button | [📁 `tv-alexa/alexa-devices`](tv-alexa/alexa-devices) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/alexa-devices-home-assistant.html) |
+| Alexa volume from WhatsApp with Home Assistant | [📁 `tv-alexa/alexa-volume-whatsapp`](tv-alexa/alexa-volume-whatsapp) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-volume-alexa-whatsapp.html) |
 
 ### 🏠 Printer and weather
 

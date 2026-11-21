@@ -1,0 +1,10 @@
+# Il volume delle Alexa da WhatsApp con Home Assistant
+# Sezione / Section: Problemi frequenti
+# Guida completa (in italiano) / Full guide (in Italian):
+# https://www.lucianoblancato.it/home-assistant/home-assistant-volume-alexa-whatsapp.html
+
+# Sbagliato: con «alexa 30» pulito vale 30 (un numero) e .split() dà errore
+parole: "{{ pulito.split(' ') }}"
+
+# Giusto: il testo passa da | string nel punto in cui si usano i suoi metodi
+parole: "{{ (pulito | string).split(' ') }}"
