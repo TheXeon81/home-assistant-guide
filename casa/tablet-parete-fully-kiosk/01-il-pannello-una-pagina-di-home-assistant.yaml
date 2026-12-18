@@ -1,0 +1,14 @@
+# Un tablet a parete per Home Assistant: Galaxy Tab Active5, Fully Kiosk e un pannello su misura
+# Sezione / Section: Il pannello: una pagina di Home Assistant fatta su misura
+# Guida completa (in italiano) / Full guide (in Italian):
+# https://www.lucianoblancato.it/home-assistant/home-assistant-tablet-parete-fully-kiosk.html
+
+# Esempio con nomi d'esempio: un pannello su misura nel menu laterale
+panel_custom:
+  - name: pannello-tablet            # nome del web component definito nel file JS
+    url_path: tablet                 # il pannello si apre su /tablet
+    sidebar_title: Tablet
+    sidebar_icon: mdi:tablet
+    # il file sta in config/www/pannello-tablet/ e viene servito come /local/...
+    # dopo ogni modifica al JS si alza ?v=, altrimenti il browser usa la copia in cache
+    module_url: /local/pannello-tablet/pannello-tablet.js?v=11

@@ -1,0 +1,25 @@
+# Scene Smart Life in Home Assistant: una notifica WhatsApp agli Admin quando partono
+# Sezione / Section: Lo stato di una scena è un orario
+# Guida completa (in italiano) / Full guide (in Italian):
+# https://www.lucianoblancato.it/home-assistant/home-assistant-scenari-smart-life-notifica-admin.html
+
+automation:
+  - alias: Scenario avviato, notifica agli Admin
+    triggers:
+      - trigger: state
+        entity_id:
+          - scene.accendi_fuori
+          - scene.spegni_fuori
+          - scene.bagno
+          - scene.spegni_bagno
+    conditions:
+      # lo stato di una scena è la data e l'ora dell'ultima attivazione:
+      # parte solo se è cambiato davvero ed è di adesso (meno di 30 secondi fa)
+      - condition: template
+        value_template: >-
+          {%- set t = as_datetime(trigger.to_state.state, none) if trigger.to_state is not none else none -%}
+          {{ trigger.from_state is not none and t is not none
+             and trigger.from_state.state != trigger.to_state.state
+             and ((now() - t).total_seconds() | abs) < 30 }}
+    actions:
+      # qui la notifica WhatsApp ai soli Admin, con lo script che usi già per gli avvisi

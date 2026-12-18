@@ -2,14 +2,14 @@
 
 # Home Assistant: the code from my guides
 
-[![Guides](https://img.shields.io/badge/guides-34-41BDF5?logo=homeassistant&logoColor=white)](https://www.lucianoblancato.it/home-assistant/index.html)
+[![Guides](https://img.shields.io/badge/guides-46-41BDF5?logo=homeassistant&logoColor=white)](https://www.lucianoblancato.it/home-assistant/index.html)
 [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Ready-to-copy YAML, Python and PowerShell taken from the Home Assistant guides I publish (in Italian) on **[lucianoblancato.it/home-assistant](https://www.lucianoblancato.it/home-assistant/index.html)**. These are the automations, templates and dashboard cards of my own setup: Home Assistant in Docker on a Windows mini PC, notifications and commands over WhatsApp, Arlo and Blink cameras, Smart Life, Google TV, Alexa and more.
 
 This repository holds the code only. Explanations, screenshots, mistakes along the way and FAQs are in the guides on the site: every folder links to its guide. The guides are in Italian; your browser's translator works well on them.
 
-**34 guides, 30 with code, 134 files.**
+**46 guides, 35 with code, 141 files.**
 
 ## How to use it
 
@@ -26,10 +26,12 @@ Entity names, comments and WhatsApp commands are in Italian, as in my setup.
 
 | Guide | Code | On the site |
 |---|---|---|
-| How to install Home Assistant with Docker on Windows | [📁 `installazione/docker-windows`](installazione/docker-windows) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/installare-home-assistant-docker-windows.html) |
+| Installing Home Assistant with Docker on Windows: the complete guide | [📁 `installazione/docker-windows`](installazione/docker-windows) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/installare-home-assistant-docker-windows.html) |
 | Monitoring the mini PC that runs Home Assistant: sensors, alerts and remote access | [📁 `installazione/monitorare-mini-pc`](installazione/monitorare-mini-pc) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/monitorare-mini-pc-home-assistant.html) |
 | Encrypted nightly backups of Home Assistant, OpenWA and Omada on Docker | [📁 `installazione/backup-cifrati`](installazione/backup-cifrati) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/backup-cifrati-home-assistant-docker.html) |
 | The home server must not stay off: auto power-on, Wake-on-LAN and an external alarm | [📁 `installazione/server-sempre-acceso`](installazione/server-sempre-acceso) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-server-sempre-acceso-wake-on-lan-healthchecks.html) |
+| Home Assistant in Docker controlling Windows: an agent with four fixed actions | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-docker-agente-windows-aggiornamenti-riavvio.html) |
+| Updating and restarting Home Assistant and Windows from WhatsApp, with double confirmation | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-whatsapp-aggiornamenti-riavvio-conferma.html) |
 
 ### 📶 Network and devices
 
@@ -39,6 +41,8 @@ Entity names, comments and WhatsApp commands are in Italian, as in my setup.
 | Home Assistant and Omada: a setup you can fix from the dashboard | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-omada-setup-dashboard.html) |
 | A network monitor in Home Assistant: router, access points, Internet and DNS, with outage log and router syslog | [📁 `rete/monitor-rete-syslog`](rete/monitor-rete-syslog) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/monitor-rete-router-syslog-home-assistant.html) |
 | A home device inventory in Home Assistant: CSV file, network, warranties and alerts on new or missing devices | [📁 `rete/inventario-dispositivi`](rete/inventario-dispositivi) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/inventario-dispositivi-home-assistant.html) |
+| Fixed addresses for Home Assistant: reservations outside the DHCP pool, confusing repeaters and what to update | [📁 `rete/ip-riservati-dhcp`](rete/ip-riservati-dhcp) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-ip-riservati-fuori-pool-dhcp-ripetitori.html) |
+| 5G router and Home Assistant: Internet outages and SIM text messages read from syslog | [📁 `rete/router-5g-syslog`](rete/router-5g-syslog) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-router-5g-syslog-cadute-sms.html) |
 
 ### 💬 WhatsApp and notifications
 
@@ -48,6 +52,7 @@ Entity names, comments and WhatsApp commands are in Italian, as in my setup.
 | WhatsApp notifications from Home Assistant: from one line of text to real messages | [📁 `whatsapp/notifiche-formattate`](whatsapp/notifiche-formattate) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-notifiche-whatsapp-formattate.html) |
 | Home WhatsApp number with Home Assistant: authorized senders and a daily limit | [📁 `whatsapp/mittenti-autorizzati`](whatsapp/mittenti-autorizzati) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-whatsapp-mittenti-autorizzati.html) |
 | Tailored WhatsApp alerts: Admin and User roles with categories | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-whatsapp-ruoli-admin-utente.html) |
+| The Home Assistant WhatsApp command menu split into blocks, one per category | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-whatsapp-menu-all-blocchi.html) |
 
 ### 🛒 Shopping list
 
@@ -67,6 +72,7 @@ Entity names, comments and WhatsApp commands are in Italian, as in my setup.
 | Motion at home? The photo comes on WhatsApp, only from the cameras you choose | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-movimento-telecamere-whatsapp.html) |
 | Blink always armed: automatic re-arm, WhatsApp commands and alerts with Home Assistant | [📁 `telecamere/blink-riarmo-automatico`](telecamere/blink-riarmo-automatico) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-blink-riarmo-automatico-whatsapp.html) |
 | Arlo cameras: when the «new» photo is two days old (and how to notice) | [📁 `telecamere/arlo-foto-non-aggiornata`](telecamere/arlo-foto-non-aggiornata) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-arlo-foto-non-aggiornata-base-offline.html) |
+| Cameras: permanent disarm with a PIN, from WhatsApp and from the panel | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-disarmo-definitivo-telecamere-pin.html) |
 
 ### 🤖 Robot vacuum
 
@@ -75,6 +81,8 @@ Entity names, comments and WhatsApp commands are in Italian, as in my setup.
 | The Dreame robot vacuum in Home Assistant: a card with every entity sorted by type, and alerts | [📁 `robot/dreame-scheda`](robot/dreame-scheda) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/robot-aspirapolvere-dreame-home-assistant.html) |
 | The Dreame robot vacuum on WhatsApp: alerts with images and commands | [📁 `robot/dreame-whatsapp`](robot/dreame-whatsapp) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-robot-dreame-whatsapp.html) |
 | Dreame robot from WhatsApp: why it cleaned only one room, and new commands for the base station | [📁 `robot/dreame-pulizia-stazione-base`](robot/dreame-pulizia-stazione-base) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-dreame-whatsapp-pulizia-stazione-base.html) |
+| Replacing the Dreame robot in Home Assistant: the L60 Ultra in place of the old one without redoing everything | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-dreame-l60-ultra-nuovo-robot.html) |
+| Dreame robot alerts on WhatsApp read from sensors, when the integration does not send them | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-dreame-avvisi-sensori-whatsapp.html) |
 
 ### 💡 Smart Life and Tuya
 
@@ -82,6 +90,7 @@ Entity names, comments and WhatsApp commands are in Italian, as in my setup.
 |---|---|---|
 | Smart Life in Home Assistant: linking the Tuya app without a password, and plugs that read ten times too high | [📁 `smart-life/collegare-tuya`](smart-life/collegare-tuya) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-smart-life-tuya.html) |
 | Smart Life on WhatsApp: control lights, plugs, climate and scenes with a message (and decide who can) | [📁 `smart-life/whatsapp-comandi-permessi`](smart-life/whatsapp-comandi-permessi) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-smart-life-whatsapp-comandi-permessi.html) |
+| Smart Life scenes in Home Assistant: a WhatsApp notification to the Admins when they run | [📁 `smart-life/scene-notifica-admin`](smart-life/scene-notifica-admin) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-scenari-smart-life-notifica-admin.html) |
 
 ### 📺 TV and Alexa
 
@@ -93,12 +102,15 @@ Entity names, comments and WhatsApp commands are in Italian, as in my setup.
 | Alexa devices in Home Assistant: the Alexa Devices integration and a card with a test button | [📁 `tv-alexa/alexa-devices`](tv-alexa/alexa-devices) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/alexa-devices-home-assistant.html) |
 | Alexa volume from WhatsApp with Home Assistant | [📁 `tv-alexa/alexa-volume-whatsapp`](tv-alexa/alexa-volume-whatsapp) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-volume-alexa-whatsapp.html) |
 
-### 🏠 Printer and weather
+### 🏠 Around the house: printer, weather, energy and tablet
 
 | Guide | Code | On the site |
 |---|---|---|
 | The printer in Home Assistant: status with IPP, toner, drum and fuser via SNMP, and an alert before they run out | [📁 `casa/stampante-snmp`](casa/stampante-snmp) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/stampante-toner-snmp-home-assistant.html) |
 | The Weather card with Met.no: current conditions, hourly and daily forecast, sun and details in three columns | [📁 `casa/meteo-met-no`](casa/meteo-met-no) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/meteo-met-no-home-assistant.html) |
+| A Wi-Fi energy meter in Home Assistant with Tuya Local | — | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-contatore-elettrico-wifi-tuya-local.html) |
+| Power consumption charts on WhatsApp: Home Assistant draws the image and sends it | [📁 `casa/grafici-consumi-whatsapp`](casa/grafici-consumi-whatsapp) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-grafici-consumi-whatsapp.html) |
+| A wall tablet for Home Assistant: Galaxy Tab Active5, Fully Kiosk and a custom panel | [📁 `casa/tablet-parete-fully-kiosk`](casa/tablet-parete-fully-kiosk) | [Guide (IT)](https://www.lucianoblancato.it/home-assistant/home-assistant-tablet-parete-fully-kiosk.html) |
 
 ### 🚗 In the car
 

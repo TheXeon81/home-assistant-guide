@@ -1,5 +1,5 @@
-# Come installare Home Assistant con Docker su Windows
-# Sezione / Section: Passo 3 — Verifica che Docker sia pronto
+# Installare Home Assistant con Docker su Windows: guida completa
+# Sezione / Section: Passo 3: verifica che Docker sia pronto
 # Guida completa (in italiano) / Full guide (in Italian):
 # https://www.lucianoblancato.it/home-assistant/installare-home-assistant-docker-windows.html
 

@@ -1,0 +1,28 @@
+# Router 5G e Home Assistant: le cadute di Internet e gli SMS della SIM letti dal syslog
+# Sezione / Section: Passo 4: l'avviso quando Internet torna
+# Guida completa (in italiano) / Full guide (in Italian):
+# https://www.lucianoblancato.it/home-assistant/home-assistant-router-5g-syslog-cadute-sms.html
+
+automation:
+  - alias: Router 5G tornato dopo una caduta
+    triggers:
+      # ogni interruzione chiusa ha un id: quando cambia, ne è finita una nuova
+      - trigger: state
+        entity_id: sensor.router_5g
+        attribute: ultima_id
+    conditions:
+      - condition: template
+        value_template: >-
+          {{ trigger.from_state is not none and trigger.to_state is not none
+             and trigger.from_state.attributes.get('ultima_id') is not none
+             and trigger.to_state.attributes.get('ultima_id') is not none
+             and trigger.to_state.attributes.ultima_id != trigger.from_state.attributes.ultima_id }}
+      # solo interruzioni certe, abbastanza lunghe e finite da meno di 2 ore
+      - condition: template
+        value_template: >-
+          {%- set u = (trigger.to_state.attributes.interruzioni or [{}])[-1] -%}
+          {{ u.get('certa', false)
+             and (u.secondi | int(0)) >= (states('input_number.router_5g_min_secondi') | int(30))
+             and (now() - as_datetime(u.fine ~ now().strftime('%z'))).total_seconds() < 7200 }}
+    actions:
+      # qui l'avviso: quando è caduta, quanto è durata e la causa

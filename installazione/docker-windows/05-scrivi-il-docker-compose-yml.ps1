@@ -1,5 +1,5 @@
-# Come installare Home Assistant con Docker su Windows
-# Sezione / Section: Passo 5 — Scrivi il docker-compose.yml
+# Installare Home Assistant con Docker su Windows: guida completa
+# Sezione / Section: Passo 5: scrivi il docker-compose.yml
 # Guida completa (in italiano) / Full guide (in Italian):
 # https://www.lucianoblancato.it/home-assistant/installare-home-assistant-docker-windows.html
 
@@ -19,5 +19,5 @@ services:
       TZ: Europe/Rome
 '@
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-[IO.File]::WriteAllText("$Dirdocker-compose.yml", $compose, $utf8)
-Write-Host "Scritto: $Dirdocker-compose.yml"
+[IO.File]::WriteAllText("$Dir\docker-compose.yml", $compose, $utf8)
+Write-Host "Scritto: $Dir\docker-compose.yml"
